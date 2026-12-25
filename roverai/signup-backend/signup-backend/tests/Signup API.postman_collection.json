@@ -1,0 +1,397 @@
+{
+  "info": {
+    "name": "Signup API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Username available",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"rohit123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-username",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-username"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Username already taken",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"rohit123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-username",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-username"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Email available",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"rohit@example.com\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-email",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-email"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Email already registered",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"rohit@example.com\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-email",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-email"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Empty username",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-username",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-username"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Invalid email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"invalid\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-email",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-email"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Successful signup",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"rohit123\", \"email\": \"rohit@example.com\", \"password\": \"Password@123\", \"confirmPassword\": \"Password@123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Password mismatch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"rohit124\", \"email\": \"other@example.com\", \"password\": \"Password@123\", \"confirmPassword\": \"Different@123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Weak password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"rohit125\", \"email\": \"weak@example.com\", \"password\": \"weak\", \"confirmPassword\": \"weak\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Duplicate username signup (expect 409)",
+      "request": {
+        "method": "POST",
+        "description": "First create rohit123, then run this request.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"rohit123\", \"email\": \"another@example.com\", \"password\": \"Password@123\", \"confirmPassword\": \"Password@123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Duplicate email signup (expect 409)",
+      "request": {
+        "method": "POST",
+        "description": "First create rohit@example.com, then run this request.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"anotheruser\", \"email\": \"rohit@example.com\", \"password\": \"Password@123\", \"confirmPassword\": \"Password@123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Concurrent duplicate signup (race test)",
+      "request": {
+        "method": "POST",
+        "description": "Send this same request concurrently from two Postman tabs/runners. Expect exactly one 201 and one 409.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"raceuser01\", \"email\": \"raceuser01@example.com\", \"password\": \"Password@123\", \"confirmPassword\": \"Password@123\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/signup",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "signup"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Redis unavailable fallback",
+      "request": {
+        "method": "POST",
+        "description": "Stop Redis while keeping MySQL and the API running. Expect 200; the API falls back to MySQL.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"redisfallback01\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-username",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-username"
+          ]
+        }
+      }
+    },
+    {
+      "name": "MySQL unavailable behavior",
+      "request": {
+        "method": "POST",
+        "description": "Stop MySQL and restart the API. The API intentionally fails fast and does not listen without its required database. Verify the process exits and health endpoint is unavailable; restore MySQL before continuing.",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"mysqloffline01\"}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/check-username",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "check-username"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ]
+}
